@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Código QR</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>¡Código QR Generado!</h1>
+        </div>
+        
+        <div class="qr-code">
+            <img src="{{ url_for('static', filename='mi_codigo_qr.png') }}" alt="Código QR">
+        </div>
+        
+        <p class="url-text"><strong>URL:</strong> {{ url }}</p>
+        
+        <div class="button-group">
+            <a href="{{ url_for('download') }}" class="btn-primary">⬇ Descargar QR</a>
+            <a href="{{ url_for('index') }}" class="btn-secondary">➕ Generar otro QR</a>
+        </div>
+    </div>
+</body>
+</html>

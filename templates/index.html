@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Código QR</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>¿QUIERES IMPULSAR TU NEGOCIO?</h1>
+            <p class="subtitle">Generador de Códigos QR</p>
+        </div>
+        
+        {% if error %}
+            <div class="error-message">{{ error }}</div>
+        {% endif %}
+        
+        <form id="urlForm" method="POST">
+            <label for="urlInput">Ingresa tu URL:</label>
+            <input type="text" id="urlInput" name="url" placeholder="https://ejemplo.com" required>
+            <span id="errorMessage" class="error-text"></span>
+            <button type="submit" class="btn-primary">Generar Código QR</button>
+        </form>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
